@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101818" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta
+      name="description"
+      content="Canyon Vector is a 3D canyon flight arcade game."
+    />
+    <title>Canyon Vector | Flight Arcade</title>
+  </head>
+  <body>
+    <main class="flight-console">
+      <header class="console-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div><strong>CANYON VECTOR</strong><span>FLIGHT ARCADE</span></div>
+        </div>
+        <div class="toolbar">
+          <button
+            id="sound"
+            class="utility"
+            type="button"
+            aria-pressed="false"
+            title="Toggle sound (M)"
+          >
+            <span class="sound-icon" aria-hidden="true">♪</span
+            ><span id="sound-label">Sound on</span>
+          </button>
+          <button
+            id="pause"
+            class="utility pause"
+            type="button"
+            title="Pause or resume (Esc)"
+            disabled
+          >
+            <span id="pause-icon" aria-hidden="true">Ⅱ</span
+            ><span id="pause-label">Pause</span>
+          </button>
+        </div>
+      </header>
+
+      <section id="stage" class="stage" aria-label="Canyon Vector">
+        <div class="stage-grain"></div>
+        <div class="telemetry">
+          <div class="scores">
+            <div class="readout">
+              <span class="caption">SCORE</span
+              ><strong id="score">00000</strong>
+            </div>
+            <div class="readout best">
+              <span class="caption">BEST</span><strong id="best">00000</strong>
+            </div>
+          </div>
+          <div id="fuel" class="fuel">
+            <div class="fuel-heading">
+              <span id="fuel-label" class="caption">FUEL</span
+              ><span id="fuel-value">100%</span>
+            </div>
+            <div
+              class="fuel-track"
+              role="meter"
+              aria-labelledby="fuel-label"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="100"
+              id="fuel-meter"
+            >
+              <div id="fuel-fill" class="fuel-fill"></div>
+            </div>
+          </div>
+          <div class="readout life-readout">
+            <span class="caption">AIRCRAFT</span>
+            <div
+              id="lives"
+              class="lives"
+              role="img"
+              aria-label="3 aircraft remaining"
+            >
+              <span class="plane"></span><span class="plane"></span
+              ><span class="plane"></span>
+            </div>
+          </div>
+        </div>
+
+        <div id="overlay" class="overlay" data-state="MENU">
+          <div class="overlay-content">
+            <span id="eyebrow" class="eyebrow"
+              ><span class="indicator"></span> RIVER OPERATIONS</span
+            >
+            <h1 id="screen-title"><span>CANYON</span><span>VECTOR</span></h1>
+            <p id="screen-copy">
+              Fly the canyon. Skim fuel depots to refuel and take out bridges to
+              secure checkpoints.
+            </p>
+            <button id="primary" class="primary" type="button">
+              <span id="primary-label">Start flight</span
+              ><span class="primary-arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </div>
+        <div id="notice" class="notice" role="status"></div>
+        <div class="stage-footer">
+          <div class="flight-status">
+            <span class="indicator"></span
+            ><span id="stage-status">STANDBY</span>
+          </div>
+          <div id="checkpoint" class="checkpoint">CHECKPOINT 00</div>
+        </div>
+        <span class="corner top-left" aria-hidden="true"></span
+        ><span class="corner top-right" aria-hidden="true"></span>
+        <span class="corner bottom-left" aria-hidden="true"></span
+        ><span class="corner bottom-right" aria-hidden="true"></span>
+      </section>
+
+      <section class="controls" aria-label="Flight controls">
+        <div class="control-group">
+          <div class="key-pair">
+            <button
+              class="key"
+              type="button"
+              data-control="left"
+              aria-label="Steer left"
+            >
+              ←
+            </button>
+            <button
+              class="key"
+              type="button"
+              data-control="right"
+              aria-label="Steer right"
+            >
+              →
+            </button>
+          </div>
+          <span>Steer</span>
+        </div>
+        <div class="control-group">
+          <div class="key-pair">
+            <button
+              class="key"
+              type="button"
+              data-control="faster"
+              aria-label="Increase throttle"
+            >
+              ↑
+            </button>
+            <button
+              class="key"
+              type="button"
+              data-control="slower"
+              aria-label="Decrease throttle"
+            >
+              ↓
+            </button>
+          </div>
+          <span>Throttle</span>
+        </div>
+        <div class="control-group control-fire">
+          <button
+            class="key space"
+            type="button"
+            data-control="fire"
+            aria-label="Fire"
+          >
+            <span class="fire-key">SPACE</span>
+            <span class="fire-touch">FIRE</span>
+          </button>
+          <span class="fire-label">Fire</span>
+        </div>
+        <span class="alternate">WASD also supported</span>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
